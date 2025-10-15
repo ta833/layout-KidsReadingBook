@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Reading Book</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #a8b8d2; /* soft bluish background */
+      font-family: 'Poppins', sans-serif;
+      padding: 40px 0;
+    }
+    
+          /* Navbar */
+    .navbar {
+      background-color: #001b48;
+      padding: 1rem 3rem;
+    }
+
+    .navbar a {
+      color: white !important;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+
+    .navbar .btn-login {
+      background-color: #ff7f32;
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .navbar-brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .info-section {
+      background-color: white;
+      text-align: center;
+      padding: 100px 20px;
+      transition: opacity 1s ease;
+      opacity: 0;
+    }
+
+    .info-section.visible {
+      opacity: 1;
+    }
+
+    .info-section h2 {
+      color: navy;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .info-section p {
+      color: black;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+     .btn-orange {
+      background-color:  #f7902e;
+      color: white;
+      font-size: 1.2rem;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .btn-orange:hover {
+      background-color: rgb(138, 78, 5);
+    }
+    .age-dropdown {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+    }
+
+    .dropdown-toggle {
+      background-color: #f7902e !important;
+      border: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    .dropdown-menu {
+      background-color: #f7902e;
+      border: none;
+      font-weight: 500;
+    }
+
+    .dropdown-item {
+      color: white;
+      transition: background 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .book-grid {
+      margin-top: 80px;
+    }
+
+    .book-card {
+      background-color: transparent;
+      border: none;
+      transition: transform 0.3s ease;
+    }
+
+    .book-card img {
+      border-radius: 4px;
+      width: 100%;
+      height: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px);
+    }
+
+    @media (max-width: 768px) {
+      .age-dropdown {
+        position: static;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+    }
+     /* ===== Footer ===== */
+    footer {
+      background-color: #0b2a5a;
+      color: white;
+      padding: 50px 80px 20px;
+    }
+
+    footer h6 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons i {
+      font-size: 25px;
+      margin-right: 15px;
+    }
+
+    .bottom-line {
+      border-top: 1px solid #446;
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <!-- ✅ Logo Image -->
+      <a class="navbar-brand" href="#">
+        <img src="logo.jpg" alt="Readeo Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="schools.html">Schools</a></li>
+          <li class="nav-item"><a class="nav-link" href="library.html">Library</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <a class="nav-link" href="loginn.html"><button class="btn btn-login ms-3">Login</button></a>
+      </div>
+    </div>
+  </nav>
+ <section class="info-section" id="aboutSection">
+    <h2>Welcome to our library</h2>
+    <p>
+     Explore 1000+ awards-winning tittles from publisher like simbon  the best products  customers.<br>
+    
+    </p>
+     <button class="btn btn-orange">START BOOK CHAT</button>
+  </section>
+
+  <script>
+    // Simple fade-in effect when page loads
+    window.addEventListener("load", () => {
+      document.getElementById("aboutSection").classList.add("visible");
+    });
+  </script>
+
+  <!-- Age Dropdown -->
+  <div class="dropdown age-dropdown">
+    <button class="btn dropdown-toggle text-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      AGE
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#">0–2 yrs</a></li>
+      <li><a class="dropdown-item" href="#">3–5 yrs</a></li>
+      <li><a class="dropdown-item" href="#">5–6 yrs</a></li>
+      <li><a class="dropdown-item" href="#">6–7 yrs</a></li>
+    </ul>
+  </div>
+
+  <!-- Books Grid -->
+  <div class="container book-grid">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 justify-content-center">
+      
+      <div class="col">
+        <div class="book-card">
+          <img src="lib1.jpg" alt="I like the Rain">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib2.jpg" alt="Kevin and Katie">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib3.jpg" alt="Library Lion">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib4.jpg" alt="The Universe">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib5.jpg" alt="Ricki">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib6.jpg" alt="The Wooden Camel">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib7.jpg" alt="Little White Fish">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib8.jpg" alt="Boats Afloat">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib9.jpg" alt="Moon Story">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib10.jpg" alt="Firefighters">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib11.jpg" alt="The Wooden Camel">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib12.jpg" alt="Little White Fish">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib13.jpg" alt="Boats Afloat">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib14.jpg" alt="Moon Story">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib15.jpg" alt="Firefighters">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib16.jpg" alt="The Wooden Camel">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib17.jpg" alt="Little White Fish">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib18.jpg" alt="Boats Afloat">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib19.jpg" alt="Moon Story">
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="book-card">
+          <img src="lib20.jpg" alt="Firefighters">
+        </div>
+      </div>
+           <button class="btn btn-orange">LOAD MORE</button>
+    </div>
+  </div>
+<!--footer-->
+
+<footer>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h6>Kids Reading</h6>
+        <p><a href="#">About us</a></p>
+        <p><a href="#">Library</a></p>
+        <p><a href="#">Pricing</a></p>
+        <p><a href="#">Blog</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Help</h6>
+        <p><a href="#">Support & FAQ</a></p>
+        <p><a href="#">Terms of service</a></p>
+        <p><a href="#">Privacy</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Social Media</h6>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      <p>Copyright | Terms of service | Privacy | Blog | PatentPatent</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

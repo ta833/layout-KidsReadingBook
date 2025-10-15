@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schools</title>
+    <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #001b48;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #001b48;
+      padding: 1rem 3rem;
+    }
+
+    .navbar a {
+      color: white !important;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+
+    .navbar .btn-login {
+      background-color: #ff7f32;
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .navbar-brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 4rem 3rem;
+    }
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      color: #d4d4d4;
+    }
+
+    .btn-orange {
+      background-color: #ff7f32;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 24px;
+      margin-right: 15px;
+    }
+
+    .btn-outline {
+      border: 2px solid #fff;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 12px 24px;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background-color: #fff;
+      color: #001b48;
+    }
+
+    .hero img {
+      max-width: 700px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 992px) {
+      .hero {
+        text-align: center;
+      }
+      .hero-text {
+        margin-bottom: 2rem;
+      }
+      .hero img {
+        max-width: 90%;
+      }
+    }
+
+     h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    .card-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .custom-card {
+      background-color: white;
+      color: black;
+      border-radius: 20px;
+      width: 320px;
+      padding: 40px 25px 30px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .custom-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .custom-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: #f8f8f8;
+      padding: 10px;
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .custom-card h4 {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-top: 60px;
+    }
+
+    .custom-card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    .btn-orange {
+      background-color: #f7902e;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .btn-orange:hover {
+      background-color: #e27b17;
+    }
+
+    @media (max-width: 768px) {
+      .custom-card {
+        width: 90%;
+      }
+    }
+
+     .h2 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 60px;
+      color:  #03123a;
+    }
+
+
+    .container1{
+      background-color: #d4d4d4;
+    }
+    .step-box {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .step-label {
+      background-color: #03123a;
+      color: white;
+      font-weight: 600;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .step-img {
+      width: 200px;
+      height: auto;
+      margin-bottom: 25px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color:  #03123a;
+    }
+
+    .step-text {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .step-box:hover {
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .step-img {
+        width: 160px;
+      }
+      .step-title {
+        font-size: 1.1rem;
+      }
+    }
+
+     /* ===== Footer ===== */
+    footer {
+      background-color: #0b2a5a;
+      color: white;
+      padding: 50px 80px 20px;
+    }
+
+    footer h6 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons i {
+      font-size: 25px;
+      margin-right: 15px;
+    }
+
+    .bottom-line {
+      border-top: 1px solid #446;
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+     <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <!-- ✅ Logo Image -->
+      <a class="navbar-brand" href="#">
+        <img src="logo.jpg" alt="Readeo Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="schools.html">Schools</a></li>
+          <li class="nav-item"><a class="nav-link" href="library.html">Library</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+       <a class="nav-link" href="loginn.html"> <button class="btn btn-login ms-3">Login</button></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero container-fluid">
+    <div class="hero-text">
+      <h1>Introducing the<br>Guest Reading <br>Program</h1>
+      <p>
+        BookChat™ by Readeo lets you enjoy more time with the little ones in your life,
+        even when you're apart by combining video chat with over 1,500 digital kids' books.
+      </p>
+      <div>
+        <button class="btn btn-orange">Learn More</button>
+        
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="schoolimg1.jpg" alt="Reading Book Example">
+    </div>
+  </section>
+
+  <div class="container">
+    <h2>How will you use the program?</h2>
+
+    <div class="card-section">
+      <!-- Card 1 -->
+      <div class="custom-card">
+        <img src="sclparent.jpg" alt="Parent">
+        <h4>I’m a parent/guardian</h4>
+        <p>wanting to share this program with my child's class</p>
+        <button class="btn btn-orange">SHARE DETAILS</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="custom-card">
+        <img src="sclteacher.jpg" alt="Teacher">
+        <h4>I’m a teacher</h4>
+        <p>excited to use this program in my classroom.</p>
+        <button class="btn btn-orange">LEARN MORE</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="custom-card">
+        <img src="scladmin.jpg" alt="Administrator">
+        <h4>I’m an administrator</h4>
+        <p>seeking further information on behalf of my school or district.</p>
+        <button class="btn btn-orange">REACH OUT NOW</button>
+      </div>
+    </div>
+  </div>
+<br>
+
+   <div class="container1">
+    <h2 class="h2">Getting started is easy as 1-2-read!</h2>
+
+    <div class="row justify-content-center text-center gy-5">
+      <!-- Step 1 -->
+      <div class="col-md-4 step-box">
+        <div class="step-label">STEP 1</div>
+        <img src="sclstep1.jpg" alt="Step 1" class="step-img">
+        <h4 class="step-title">Set up your FREE account</h4>
+        <p class="step-text">
+          Sign up using the Teacher Code located on the Guest Reader Program flyer,
+          or in the email from your child’s teacher.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-md-4 step-box">
+        <div class="step-label">STEP 2</div>
+        <img src="sclstep2.jpg" alt="Step 2" class="step-img">
+        <h4 class="step-title">Choose a timeslot</h4>
+        <p class="step-text">
+          Teachers set the schedule, you pick the available slot between your
+          afternoon meetings — and the book you’d like to read! We’ll handle the rest.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-md-4 step-box">
+        <div class="step-label">STEP 3</div>
+        <img src="sclstep3.jpg" alt="Step 3" class="step-img">
+        <h4 class="step-title">Enjoy story time together!</h4>
+        <p class="step-text">
+          While most volunteer sessions last about 10 minutes, you’ll have plenty
+          of time to read, answer questions, and chat with the class.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--footer-->
+   <footer>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h6>Kids Reading</h6>
+        <p><a href="#">About us</a></p>
+        <p><a href="#">Library</a></p>
+        <p><a href="#">Pricing</a></p>
+        <p><a href="#">Blog</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Help</h6>
+        <p><a href="#">Support & FAQ</a></p>
+        <p><a href="#">Terms of service</a></p>
+        <p><a href="#">Privacy</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Social Media</h6>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      <p>Copyright | Terms of service | Privacy | Blog | PatentPatent</p>
+    </div>
+  </footer>
+
+
+</body>
+</html>

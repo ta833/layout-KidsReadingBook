@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Reading Book | Plans</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #b8e6f0;
+      font-family: 'Poppins', sans-serif;
+    }
+          /* Navbar */
+    .navbar {
+      background-color: #001b48;
+      padding: 1rem 3rem;
+    }
+
+    .navbar a {
+      color: white !important;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+
+    .navbar .btn-login {
+      background-color: #ff7f32;
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .navbar-brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .info-section {
+      background-color: white;
+      text-align: center;
+      padding: 100px 20px;
+      transition: opacity 1s ease;
+      opacity: 0;
+    }
+
+    .info-section.visible {
+      opacity: 1;
+    }
+
+    .info-section h2 {
+      color: navy;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .info-section p {
+      color: black;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .pricing-container {
+      padding: 60px 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .feature-list li {
+      margin: 25px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feature-list li small {
+      display: block;
+      color: #555;
+      font-size: 13px;
+    }
+
+    .plan-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .plan-title {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .price small {
+      display: block;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .check-icon {
+      color: #20c997; /* Green check */
+      font-size: 20px;
+    }
+
+    .cross-icon {
+      color: #dc3545; /* Red cross */
+      font-size: 20px;
+    }
+
+    .btn-plan {
+      border-radius: 10px;
+      font-weight: 600;
+      padding: 10px 0;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .btn-free {
+      border: 2px solid #000;
+      color: #000;
+      background-color: transparent;
+    }
+
+    .btn-gold {
+      background-color: #ff7f32;
+      color: white;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      background-color: #ff974d;
+    }
+
+    .limited-text {
+      color: #333;
+      font-size: 15px;
+    }
+
+    .text-muted-small {
+      color: #555;
+      font-size: 13px;
+    }
+
+    @media (max-width: 992px) {
+      .feature-list li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    .perks-section {
+      background-color: #032b5b; /* Deep navy background */
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .perks-section h2 {
+      font-weight: 700;
+      margin-bottom: 50px;
+    }
+
+    .perk-card {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .perk-card img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      background-color: #00b4d8;
+      border-radius: 50%;
+      padding: 10px;
+      border: 5px solid #00b4d8;
+      margin-bottom: 25px;
+    }
+
+    .perk-card h4 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .perk-card p {
+      color: #d1e0ff;
+      font-size: 15px;
+      margin: 0 auto;
+      max-width: 300px;
+    }
+
+    .btn-orange {
+      background-color: #ff7f32;
+      color: white;
+      border: none;
+      font-weight: 600;
+      padding: 12px 30px;
+      border-radius: 8px;
+      margin-top: 30px;
+      transition: 0.3s;
+    }
+
+    .btn-orange:hover {
+      background-color: #ff974d;
+    }
+     h2 {
+      color: navy;
+      text-align: center;
+      margin: 40px 0 30px;
+      font-weight: bold;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      background-color: orange;
+      color: white;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .faq-answer {
+      padding: 10px 20px;
+      display: none;
+      background-color: #fff;
+      border-left: 4px solid orange;
+      border-radius: 0 0 8px 8px;
+    }
+     /* ===== Footer ===== */
+    footer {
+      background-color: #0b2a5a;
+      color: white;
+      padding: 50px 80px 20px;
+    }
+
+    footer h6 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons i {
+      font-size: 25px;
+      margin-right: 15px;
+    }
+
+    .bottom-line {
+      border-top: 1px solid #446;
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+   <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <!-- ✅ Logo Image -->
+      <a class="navbar-brand" href="#">
+        <img src="logo.jpg" alt="Readeo Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="schools.html">Schools</a></li>
+          <li class="nav-item"><a class="nav-link" href="library.html">Library</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <a class="nav-link" href="loginn.html"><button class="btn btn-login ms-3">Login</button></a>
+      </div>
+    </div>
+  </nav>
+ <section class="info-section" id="aboutSection">
+    <h2>Enjoy(way) more with kidsbook Gold</h2>
+    <p>
+     Take advantage of gold plan We are passionate about delivering the best products  customers.<br>
+    
+    </p>
+  </section>
+
+  <script>
+    // Simple fade-in effect when page loads
+    window.addEventListener("load", () => {
+      document.getElementById("aboutSection").classList.add("visible");
+    });
+  </script>
+
+  <div class="container pricing-container">
+    <div class="row justify-content-center">
+      <!-- Features Column -->
+      <div class="col-lg-4 col-md-12 mb-4">
+        <ul class="feature-list">
+          <li>
+            BookChat with the ones you love
+          </li>
+          <li>
+            Full Library access <small>(over 1,000 books and counting!)</small>
+          </li>
+          <li>
+            Create customized bookshelves <i class="fas fa-info-circle ms-1"></i>
+          </li>
+          <li>
+            Bookmarks <i class="fas fa-info-circle ms-1"></i>
+          </li>
+          <li>
+            Share Gold with 4 others, <i class="fas fa-info-circle ms-1"></i>
+            <small>(They’ll have full Gold plan benefits)</small>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Free Plan -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="plan-card">
+          <div class="plan-title">Free Plan</div>
+          <div class="my-4">
+            <i class="fa-solid fa-check check-icon"></i><br>
+            <span class="limited-text">Limited <i class="fa-solid fa-circle-question"></i></span><br>
+            <small>(5 books rotate monthly)</small><br><br>
+            <i class="fa-solid fa-xmark cross-icon"></i><br><br>
+            <i class="fa-solid fa-xmark cross-icon"></i><br><br>
+            <i class="fa-solid fa-xmark cross-icon"></i>
+          </div>
+          <div class="price mt-3">
+            FREE<br><small>Forever</small>
+          </div>
+          <button class="btn btn-free btn-plan">STAY FREE</button>
+        </div>
+      </div>
+
+      <!-- Gold Family Plan -->
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="plan-card">
+          <div class="plan-title">Gold Family Plan</div>
+          <div class="my-4">
+            <i class="fa-solid fa-check check-icon"></i><br><br>
+            <i class="fa-solid fa-check check-icon"></i><br><br>
+            <i class="fa-solid fa-check check-icon"></i><br><br>
+            <i class="fa-solid fa-check check-icon"></i><br><br>
+            <i class="fa-solid fa-check check-icon"></i>
+          </div>
+          <div class="price mt-3">
+            $14.99/monthly<br>
+            <small>$99.99/annually</small>
+          </div>
+          <button class="btn btn-gold btn-plan">FAMILY GOLD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Optional JS animation or tooltip -->
+  <script>
+    // Tooltip initialization for info icons
+    document.querySelectorAll('.fa-info-circle').forEach(icon => {
+      icon.setAttribute('title', 'More info coming soon!');
+    });
+  </script>
+  <!-- Gold Plan Perks Section -->
+  <section class="perks-section">
+    <div class="container">
+      <h2>Gold Plan Perks</h2>
+
+      <div class="row justify-content-center align-items-center">
+        <!-- Perk 1 -->
+        <div class="col-md-4 col-sm-12 perk-card">
+          <img src="priceimg1.jpg" alt="Bookshelf">
+          <h4>Create customized bookshelves</h4>
+          <p>Keep your books organized and on display, using as many shelves as you like. Anyone on your Gold Family Plan can access them, too!</p>
+        </div>
+
+        <!-- Perk 2 -->
+        <div class="col-md-4 col-sm-12 perk-card">
+          <img src="priceimg2.jpg" alt="Bookmark">
+          <h4>Save your spot</h4>
+          <p>When bedtime cuts your BookChat short, bookmark that spot and jump back in later.</p>
+        </div>
+
+        <!-- Perk 3 -->
+        <div class="col-md-4 col-sm-12 perk-card">
+          <img src="priceimg3.jpg" alt="Family">
+          <h4>Share Gold with Family</h4>
+          <p>Add up to 4 people on your Gold Family Plan. They’ll have the same full access to Readeo as you.</p>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <button class="btn btn-orange">GET STARTED FOR FREE</button>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS (optional animations) -->
+  <script>
+    // Optional: Add fade-in effect
+    window.addEventListener("load", () => {
+      document.querySelectorAll(".perk-card").forEach((card, i) => {
+        setTimeout(() => card.classList.add("animate__fadeInUp"), i * 200);
+      });
+    });
+  </script>
+   <div class="container">
+    <h2>Frequently Asked Questions</h2>
+
+    <!-- FAQ 1 -->
+    <div class="faq-item" onclick="toggleFAQ(1)">
+      <span>What is your return policy?</span>
+      <div class="faq-icon" id="icon1">+</div>
+    </div>
+    <div class="faq-answer" id="answer1">
+      <p>We offer a 30-day return policy for unused products in their original packaging.</p>
+    </div>
+
+    <!-- FAQ 2 -->
+    <div class="faq-item" onclick="toggleFAQ(2)">
+      <span>Do you offer free shipping?</span>
+      <div class="faq-icon" id="icon2">+</div>
+    </div>
+    <div class="faq-answer" id="answer2">
+      <p>Yes, free shipping is available for orders above $50.</p>
+    </div>
+
+    <!-- FAQ 3 -->
+    <div class="faq-item" onclick="toggleFAQ(3)">
+      <span>How can I track my order?</span>
+      <div class="faq-icon" id="icon3">+</div>
+    </div>
+    <div class="faq-answer" id="answer3">
+      <p>You will receive a tracking link via email once your order is shipped.</p>
+    </div>
+
+    <!-- FAQ 4 -->
+    <div class="faq-item" onclick="toggleFAQ(4)">
+      <span>Do you provide international shipping?</span>
+      <div class="faq-icon" id="icon4">+</div>
+    </div>
+    <div class="faq-answer" id="answer4">
+      <p>Yes, we ship internationally to most countries at standard shipping rates.</p>
+    </div>
+
+    <!-- FAQ 5 -->
+    <div class="faq-item" onclick="toggleFAQ(5)">
+      <span>How can I contact customer support?</span>
+      <div class="faq-icon" id="icon5">+</div>
+    </div>
+    <div class="faq-answer" id="answer5">
+      <p>You can reach our support team via email or live chat 24/7.</p>
+    </div>
+
+    <!-- FAQ 6 -->
+    <div class="faq-item" onclick="toggleFAQ(6)">
+      <span>Can I cancel my order after placing it?</span>
+      <div class="faq-icon" id="icon6">+</div>
+    </div>
+    <div class="faq-answer" id="answer6">
+      <p>Orders can be canceled within 12 hours of placement before shipping begins.</p>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleFAQ(num) {
+      const answer = document.getElementById(`answer${num}`);
+      const icon = document.getElementById(`icon${num}`);
+
+      // Hide all others
+      for (let i = 1; i <= 6; i++) {
+        if (i !== num) {
+          document.getElementById(`answer${i}`).style.display = "none";
+          document.getElementById(`icon${i}`).textContent = "+";
+        }
+      }
+
+      // Toggle selected one
+      if (answer.style.display === "block") {
+        answer.style.display = "none";
+        icon.textContent = "+";
+      } else {
+        answer.style.display = "block";
+        icon.textContent = "–";
+      }
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <footer>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h6>Kids Reading</h6>
+        <p><a href="#">About us</a></p>
+        <p><a href="#">Library</a></p>
+        <p><a href="#">Pricing</a></p>
+        <p><a href="#">Blog</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Help</h6>
+        <p><a href="#">Support & FAQ</a></p>
+        <p><a href="#">Terms of service</a></p>
+        <p><a href="#">Privacy</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6>Social Media</h6>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      <p>Copyright | Terms of service | Privacy | Blog | PatentPatent</p>
+    </div>
+  </footer>
+
+</body>
+</html>
